@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>burns-gsc sign-in</title></head>
+<body style="font-family:system-ui,sans-serif;margin:40px;max-width:720px">
+<h1>burns-gsc sign-in</h1>
+<p id="msg">Reading the sign-in result…</p>
+<p id="code" style="font-size:22px;font-weight:700;word-break:break-all"></p>
+<p id="state" style="color:#555;word-break:break-all"></p>
+<script>
+var q = new URLSearchParams(location.search);
+var code = q.get('code'), state = q.get('state'), err = q.get('error');
+if (err) { document.getElementById('msg').textContent = 'Sign-in failed: ' + err; }
+else if (code) {
+  document.getElementById('msg').textContent = 'Sign-in code received. Give this code to Muse, then you can close this tab:';
+  document.getElementById('code').textContent = code;
+  document.getElementById('state').textContent = 'state: ' + state;
+} else { document.getElementById('msg').textContent = 'No code in this URL.'; }
+</script>
+</body>
+</html>
